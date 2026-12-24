@@ -451,10 +451,9 @@ LogicalResult SubgraphOp::inferReturnTypeComponents(
 
 namespace {
 std::optional<int32_t> getShiftValue(const float scale) {
-  if (std::isnan(scale) || std::isinf(scale)) {
-    assert(false && "scale must not be NaN or Inf");
+  if (!std::isfinite(scale) || scale <= 0.0f)
     return {};
-  }
+
   const float log2Value = std::log2f(scale);
 
   // The log2 of the value must not have fractions.
